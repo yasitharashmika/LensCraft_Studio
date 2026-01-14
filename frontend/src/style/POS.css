@@ -231,3 +231,11 @@
     font-size: 16px;
     margin-top: 10px;
 }
+/* Add this to your POS.css */
+
+.service-card.selected-card {
+    border-color: #3B82F6; /* Bright Blue Border */
+    background-color: rgba(59, 130, 246, 0.1); /* Slight Blue Tint */
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
+}
