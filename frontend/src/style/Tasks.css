@@ -1,0 +1,129 @@
+/* Layout for the Kanban Board */
+.kanban-board {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 180px); /* Fill remaining space */
+    overflow-x: auto; /* Allow horizontal scroll on small screens */
+}
+
+/* --- COLUMNS --- */
+.kanban-column {
+    flex: 1;
+    min-width: 300px; /* Ensure columns don't get too skinny */
+    background-color: transparent; /* Clean look */
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+.column-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+/* Circular Count Badges (The numbers next to titles) */
+.count-badge {
+    background-color: #334155;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.count-orange { color: #F59E0B; background: rgba(245, 158, 11, 0.1); }
+.count-blue { color: #3B82F6; background: rgba(59, 130, 246, 0.1); }
+.count-green { color: #10B981; background: rgba(16, 185, 129, 0.1); }
+
+/* --- TASK CARDS --- */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-card {
+    background-color: #1E293B; /* Dark Card Bg */
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    border-color: #64748B;
+}
+
+.task-client {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: white;
+}
+
+.task-event {
+    font-size: 13px;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Footer: Date & Priority */
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-date {
+    font-size: 12px;
+    color: #64748B;
+}
+
+/* --- PRIORITY BADGES --- */
+.priority-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+/* High Priority (Red) */
+.badge-high {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #EF4444;
+}
+
+/* Medium Priority (Orange) */
+.badge-medium {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #F59E0B;
+}
+
+/* Low Priority (Green/Teal) */
+.badge-low {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10B981;
+}
+
+/* Completed (Solid Green/Teal for Uploaded column) */
+.badge-completed {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}

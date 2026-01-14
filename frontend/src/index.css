@@ -1,13 +1,69 @@
+/* GLOBAL DARK THEME */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background-color: #0F172A; /* Your Deep Matte Charcoal */
+  color: #F8FAFC; /* Light Grey Text */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Common Utilities */
+.btn-primary {
+  background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%); /* Cyan Gradient */
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.card {
+  background-color: #1E293B; /* Dark Grey Card */
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+input, select {
+  background-color: #0F172A;
+  border: 1px solid #334155;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: 1rem;
+  box-sizing: border-box; /* Fixes width issues */
+}
+
+input:focus, select:focus {
+  outline: 2px solid #06B6D4; /* Cyan Focus Glow */
+  border-color: transparent;
+}
+
+/* --- GLOBAL LAYOUT VARIABLES --- */
+:root {
+  --sidebar-width: 260px; /* Default width (matches Sidebar.css) */
+}
+
+/* This applies to ALL pages (Dashboard, POS, Schedule, etc.)
+   It tells the content to sit next to the sidebar, whatever its width is.
+*/
+.main-content {
+  margin-left: var(--sidebar-width) !important; /* Force this to override local files */
+  transition: margin-left 0.3s ease; /* The smooth slide animation */
+  width: calc(100% - var(--sidebar-width)); /* Ensure it fills the rest of the screen */
+  box-sizing: border-box;
+}
+
+/* Optional: Make the POS layout smoother when resizing */
+.pos-layout, .kanban-board, .schedule-list {
+  transition: all 0.3s ease;
 }

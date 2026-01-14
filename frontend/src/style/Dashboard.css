@@ -1,0 +1,229 @@
+/* --- MAIN LAYOUT --- */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    background-color: #0F172A; /* Main Background */
+}
+
+/* THE DYNAMIC CONTENT AREA */
+.main-content {
+    /* Uses the variable set by Sidebar.js */
+    margin-left: var(--sidebar-width); 
+    transition: margin-left 0.3s ease; /* Smooth slide animation */
+    
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto; /* Allow scrolling */
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* --- HEADER --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: white;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+}
+
+.date-display {
+    color: #64748B;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* --- CONTENT AREA (Layout for Widgets) --- */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* --- 1. STATS CARDS STYLES --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #3B82F6;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* Icon Colors */
+.icon-blue { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+.icon-orange { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+.icon-cyan { background: rgba(6, 182, 212, 0.1); color: #06B6D4; }
+.icon-green { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-title {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.stat-value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.stat-value-row h3 {
+    margin: 5px 0 0;
+    font-size: 24px;
+    color: white;
+}
+
+.stat-change {
+    font-size: 12px;
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* --- 2. CHART CONTAINER --- */
+.chart-container {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.chart-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: white;
+}
+
+/* --- 3. RECENT ORDERS TABLE --- */
+.recent-orders-container {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.recent-orders-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #cbd5e1;
+}
+
+.dashboard-table th {
+    text-align: left;
+    padding: 12px 0;
+    color: #64748B;
+    font-size: 13px;
+    border-bottom: 1px solid #334155;
+}
+
+.dashboard-table td {
+    padding: 16px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.completed { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+.pending { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+.active { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+
+
+/* --- CHART HEADER STYLES --- */
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Override default h3 margin to align correctly */
+.chart-container h3 {
+    margin: 0; 
+}
+
+/* The Tab Container */
+.chart-tabs {
+    background-color: #0F172A; /* Darker background */
+    padding: 4px;
+    border-radius: 8px;
+    display: flex;
+    gap: 4px;
+    border: 1px solid #334155;
+}
+
+/* The Individual Buttons */
+.chart-tab-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.chart-tab-btn:hover {
+    color: white;
+}
+
+/* Active State (Glow Effect) */
+.chart-tab-btn.active {
+    background-color: #3B82F6; /* Electric Blue */
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,147 @@
+/* Layout: Split Screen (Left Form, Right List) */
+.staff-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* --- FORM SECTION (Left) --- */
+.staff-form-card {
+    flex: 1; /* Takes 1/3 space roughly */
+    min-width: 350px;
+    background-color: #1E293B;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 15px;
+}
+
+.form-icon {
+    color: #06B6D4;
+    font-size: 20px;
+    margin-right: 12px;
+}
+
+.staff-form-card h3 {
+    margin: 0;
+    color: white;
+    font-size: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.create-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+}
+
+/* --- LIST SECTION (Right) --- */
+.staff-list-container {
+    flex: 2; /* Takes 2/3 space */
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.staff-list-container h3 {
+    margin-top: 0;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.staff-table th {
+    text-align: left;
+    padding: 12px;
+    color: #94a3b8;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+}
+
+.staff-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #334155;
+    color: white;
+}
+
+/* Avatar Circle */
+.staff-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: 14px;
+}
+
+/* Role Badges */
+.role-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.role-admin { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+.role-cashier { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+.role-photographer { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+.role-editor { background: rgba(245, 158, 11, 0.1); color: #F59E0B; }
+
+/* Actions */
+.delete-icon-btn {
+    background: transparent;
+    border: 1px solid #334155;
+    color: #ef4444;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.delete-icon-btn:hover {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}

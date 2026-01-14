@@ -1,0 +1,49 @@
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+}
+
+.login-card {
+    width: 350px;
+}
+
+.logo-text {
+    text-align: center;
+    background: linear-gradient(to right, #06B6D4, #A855F7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    margin-bottom: 0;
+}
+
+/* Container to center the logo */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px; /* Space between logo and "Welcome Back" */
+}
+
+/* Style for the actual image */
+.login-logo {
+    width: 80px; /* Adjust this size as needed */
+    height: auto;
+}
+
+/* Adjusting the card padding to look like your design */
+.login-card {
+    width: 400px;
+    padding: 40px;
+    border: 1px solid #334155;
+    background-color: #1E293B;
+}
+
+label {
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
