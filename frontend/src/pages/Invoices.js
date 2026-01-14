@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import { FaPrint, FaTimes, FaSearch } from 'react-icons/fa'; // Icons
+import { FaPrint, FaTimes, FaSearch } from 'react-icons/fa'; 
+import logo from '../assets/logo.png'; // 1. IMPORT YOUR LOGO
 import '../style/Invoices.css';
 
 function Invoices() {
@@ -12,7 +13,7 @@ function Invoices() {
     window.print();
   };
 
-  // Dummy Data matching your image (Status removed)
+  // Dummy Data
   const invoices = [
     {
       id: 'INV-2024-001',
@@ -111,7 +112,9 @@ function Invoices() {
                     {/* Modal Header */}
                     <div className="modal-header">
                         <div className="studio-brand">
-                            <div className="modal-logo-icon">⬢</div>
+                            {/* 2. REPLACED ICON WITH IMAGE TAG */}
+                            <img src={logo} alt="LensCraft Logo" className="invoice-logo-img" />
+                            
                             <div>
                                 <h2>LensCraft Studio</h2>
                                 <p>Professional Photography Services</p>
@@ -158,7 +161,6 @@ function Invoices() {
 
                     {/* Modal Footer (Buttons) */}
                     <div className="modal-footer">
-                        {/* Attached handlePrint to onClick */}
                         <button className="btn-print" onClick={handlePrint}>
                             <FaPrint style={{marginRight: '8px'}}/> Print Invoice
                         </button>

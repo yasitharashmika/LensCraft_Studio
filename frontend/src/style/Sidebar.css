@@ -159,3 +159,23 @@
     background-color: #EF4444;
     color: white;
 }
+
+/* ... existing styles ... */
+
+/* Find .logo-icon and DELETE or REPLACE it with this: */
+
+.sidebar-logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain; /* Ensures logo doesn't stretch */
+    margin-right: 10px;
+}
+
+/* If collapsed, you might want to adjust margins slightly */
+.sidebar.collapsed .sidebar-logo-img {
+    margin-right: 0;
+    width: 35px;
+    height: 35px;
+}
+
+/* ... existing styles ... */

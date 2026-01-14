@@ -50,7 +50,6 @@
     color: #94a3b8; 
     font-size: 13px; 
     font-weight: 600; 
-    
     /* Center the text vertically within the 30px row */
     display: flex;
     align-items: center;
@@ -105,9 +104,19 @@
 .photog-card {
     display: flex; justify-content: space-between; align-items: center;
     padding: 10px; border-radius: 8px; background: #1E293B; border: 1px solid #334155;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-.photog-card.booked { opacity: 0.6; }
+.photog-card:hover { border-color: #64748B; }
+
+.photog-card.booked { opacity: 0.5; cursor: not-allowed; }
+
+/* Highlight Selected Photographer */
+.photog-card.selected {
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 2px solid #3B82F6;
+}
 
 .photog-info { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .avatar-small {
@@ -125,4 +134,35 @@
 
 .select-date-btn {
     margin-top: 20px; width: 100%; padding: 12px;
+}
+/* ... Keep all existing styles ... */
+
+/* --- NEW: STUDIO STATUS BOX (For Non-Events) --- */
+.studio-status-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #cbd5e1;
+    padding: 20px;
+    background: #1E293B;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin-bottom: 20px;
+}
+
+.status-icon-large {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.status-icon-large.available, 
+.status-icon-large.partial {
+    color: #10B981; /* Green */
+}
+
+.status-icon-large.full {
+    color: #EF4444; /* Red */
 }

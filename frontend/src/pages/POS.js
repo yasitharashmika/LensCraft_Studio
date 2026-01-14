@@ -1,60 +1,100 @@
 import React, { useState } from 'react';
 import Sidebar from '../components/Sidebar';
-import AvailabilityModal from '../components/AvailabilityModal'; // 1. Import Modal
-import { FaPassport, FaIdCard, FaCar, FaTrash, FaCalendarCheck } from 'react-icons/fa'; // Added FaCalendarCheck
+import AvailabilityModal from '../components/AvailabilityModal'; 
+import { 
+    FaPassport, FaIdCard, FaCar, FaTrash, FaCalendarCheck, FaUserTie, 
+    FaImage, FaUserFriends, FaBaby, FaGraduationCap, FaHeart, FaHome, FaBirthdayCake, FaFileAlt, FaMapMarkerAlt 
+} from 'react-icons/fa'; 
 import '../style/POS.css';
 
 function POS() {
+  // --- STATE ---
   const [activeTab, setActiveTab] = useState('QuickID');
   const [cart, setCart] = useState([]);
   const [total, setTotal] = useState(0);
 
-  // 2. New State for Calendar Modal & Event Date
+  // Booking State
   const [showCalendar, setShowCalendar] = useState(false);
   const [eventDate, setEventDate] = useState('');
+  const [eventLocation, setEventLocation] = useState(''); 
+  const [assignedPhotographer, setAssignedPhotographer] = useState(null); 
 
-  // 3. Data for different services
+  // Service Options State
+  const [printExtras, setPrintExtras] = useState({ frame: false, lamination: false });
+
+  // --- SERVICE DATA (Matched to your images) ---
   const services = {
     QuickID: [
-      { id: 1, name: 'Passport Photo', price: 15, icon: <FaPassport /> },
-      { id: 2, name: 'Visa Photo', price: 15, icon: <FaIdCard /> },
-      { id: 3, name: 'Driving License', price: 12, icon: <FaCar /> },
+      { id: 1, name: 'Passport', price: 15, icon: <FaPassport /> },
+      { id: 2, name: 'Visa', price: 15, icon: <FaFileAlt /> },
+      { id: 3, name: 'Driving License', price: 12, icon: <FaIdCard /> },
     ],
     Prints: [
-        { id: 4, name: '4R Print', price: 5, icon: '🖼️' },
-        { id: 5, name: '10x12 Frame', price: 25, icon: '🖼️' },
+        { id: 4, name: '4R (4x6")', price: 2, icon: <FaImage /> },
+        { id: 5, name: '5R (5x7")', price: 3, icon: <FaImage /> },
+        { id: 6, name: '8R (8x10")', price: 8, icon: <FaImage /> },
+        { id: 7, name: '10x12"', price: 15, icon: <FaImage /> },
+        { id: 8, name: '12x15"', price: 25, icon: <FaImage /> },
     ],
     Studio: [
-        { id: 6, name: 'Family Portrait', price: 100, icon: '👨‍👩‍👧' },
-        { id: 7, name: 'Graduation Shoot', price: 150, icon: '🎓' },
+        { id: 9, name: 'Family Portrait', price: 80, unit: '/hr', icon: <FaUserFriends /> },
+        { id: 10, name: 'Baby Photoshoot', price: 100, unit: '/hr', icon: <FaBaby /> },
+        { id: 11, name: 'Graduation', price: 60, unit: '/hr', icon: <FaGraduationCap /> },
     ],
     Events: [
-        { id: 8, name: 'Wedding Package', price: 2500, icon: '💍' },
-        { id: 9, name: 'Birthday Coverage', price: 500, icon: '🎂' },
+        { id: 12, name: 'Wedding Package', price: 1200, icon: <FaHeart /> },
+        { id: 13, name: 'Homecoming', price: 400, icon: <FaHome /> },
+        { id: 14, name: 'Birthday Party', price: 350, icon: <FaBirthdayCake /> },
     ]
   };
+  
+  // --- LOGIC ---
 
-  // 4. Add Item to Cart
   const addToCart = (item) => {
-    const newItem = { ...item, cartId: Date.now() }; 
+    let finalPrice = item.price;
+    let finalName = item.name;
+
+    // Logic for Prints Extras
+    if (activeTab === 'Prints') {
+        if (printExtras.frame) {
+            finalPrice += 5;
+            finalName += ' + Frame';
+        }
+        if (printExtras.lamination) {
+            finalPrice += 3;
+            finalName += ' + Lamination';
+        }
+    }
+
+    // Logic for Events (Append Location)
+    if (activeTab === 'Events' && eventLocation) {
+        finalName += ` (Loc: ${eventLocation})`;
+    }
+
+    const newItem = { 
+        ...item, 
+        name: finalName,
+        price: finalPrice,
+        cartId: Date.now() 
+    }; 
+
     setCart([...cart, newItem]);
-    setTotal(total + item.price);
+    setTotal(total + finalPrice);
   };
 
-  // 5. Remove Item
   const removeFromCart = (cartId, price) => {
     setCart(cart.filter((item) => item.cartId !== cartId));
     setTotal(total - price);
   };
 
-  // 6. Handler: When date is picked from Modal
-  const handleDateSelection = (date) => {
-    setEventDate(date); // Fill the input
-    setShowCalendar(false); // Close modal
-    
-    // Optional: Switch to Events tab automatically since they likely want to book an event
-    setActiveTab('Events'); 
+  const handleDateSelection = (date, photographer) => {
+    setEventDate(date);
+    setAssignedPhotographer(photographer); 
+    setShowCalendar(false); 
+    if (photographer) setActiveTab('Events'); 
   };
+
+  const isEventMode = activeTab === 'Events';
 
   return (
     <div className="dashboard-container">
@@ -66,34 +106,28 @@ function POS() {
                 <h1>Point of Sale</h1>
                 <p>Create new orders</p>
             </div>
-
-            {/* 7. NEW: Check Availability Button */}
-            <button 
-                className="btn-primary" 
-                onClick={() => setShowCalendar(true)}
-                style={{display:'flex', alignItems:'center', gap:'8px'}}
-            >
+            <button className="btn-primary" onClick={() => setShowCalendar(true)} style={{display:'flex', alignItems:'center', gap:'8px'}}>
                 <FaCalendarCheck /> Check Availability
             </button>
         </header>
 
         <div className="pos-layout">
             
-            {/* LEFT SIDE: Service Selection */}
+            {/* --- LEFT SIDE: SERVICES --- */}
             <div className="pos-left">
                 {/* Tabs */}
                 <div className="pos-tabs">
-                    {['QuickID', 'Prints', 'Studio', 'Events'].map((tab) => (
+                    {Object.keys(services).map((tab) => (
                         <button 
-                            key={tab}
-                            className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                            key={tab} 
+                            className={`tab-btn ${activeTab === tab ? 'active' : ''}`} 
                             onClick={() => setActiveTab(tab)}
                         >
-                            {tab}
+                            {tab === 'Events' ? 'Event Packages' : (tab === 'Studio' ? 'Studio Shoots' : tab)}
                         </button>
                     ))}
                 </div>
-
+                
                 {/* Service Grid */}
                 <div className="service-grid">
                     {services[activeTab] ? (
@@ -101,46 +135,117 @@ function POS() {
                             <div key={service.id} className="service-card" onClick={() => addToCart(service)}>
                                 <div className="service-icon">{service.icon}</div>
                                 <h3>{service.name}</h3>
-                                <p className="price">${service.price}</p>
+                                <p className="price">
+                                    ${service.price}
+                                    {service.unit && <span style={{fontSize:'12px', color:'#94a3b8'}}>{service.unit}</span>}
+                                </p>
                             </div>
                         ))
-                    ) : (
-                        <p style={{color: '#64748B'}}>No services available.</p>
-                    )}
+                    ) : ( <p style={{color: '#64748B'}}>No services available.</p> )}
                 </div>
+
+                {/* --- BOTTOM CONTROLS --- */}
+                
+                {/* Prints Extras */}
+                {activeTab === 'Prints' && (
+                    <div className="extras-panel">
+                        <label className="checkbox-container">
+                            <input 
+                                type="checkbox" 
+                                checked={printExtras.frame} 
+                                onChange={(e) => setPrintExtras({...printExtras, frame: e.target.checked})}
+                            />
+                            Add Frame (+$5)
+                        </label>
+                        <label className="checkbox-container">
+                            <input 
+                                type="checkbox" 
+                                checked={printExtras.lamination} 
+                                onChange={(e) => setPrintExtras({...printExtras, lamination: e.target.checked})}
+                            />
+                            Add Lamination (+$3)
+                        </label>
+                    </div>
+                )}
+
+                {/* Studio Hours Input (Only if activeTab is Studio) */}
+                {activeTab === 'Studio' && (
+                    <div className="extras-panel">
+                        <label style={{display:'block', marginBottom:'8px', color:'#cbd5e1', fontSize:'14px'}}>Hours</label>
+                        <input 
+                            type="number" 
+                            defaultValue={1}
+                            className="qty-input"
+                        />
+                    </div>
+                )}
+
             </div>
 
-            {/* RIGHT SIDE: Cart & Billing */}
+            {/* --- RIGHT SIDE: CART --- */}
             <div className="pos-right">
                 
-                {/* Client Form */}
                 <div className="card client-form">
                     <h3>Client & Event Details</h3>
                     <input type="text" placeholder="Client Name" />
                     <input type="text" placeholder="Phone Number" />
                     
-                    {/* 8. Date Input (Populated by Modal) */}
                     <div style={{marginTop: '10px'}}>
-                        <label style={{fontSize:'12px', color:'#94a3b8', display:'block', marginBottom:'5px'}}>
-                            Event Date
-                        </label>
+                        <label style={{fontSize:'12px', color:'#94a3b8', display:'block', marginBottom:'5px'}}>Booking Date</label>
                         <input 
                             type="date" 
                             value={eventDate} 
-                            onChange={(e) => setEventDate(e.target.value)}
+                            onChange={(e) => setEventDate(e.target.value)} 
                             style={{colorScheme: 'dark'}} 
                         />
                     </div>
+
+                    {/* ONLY SHOW PHOTOGRAPHER & LOCATION IF ON EVENTS TAB */}
+                    {activeTab === 'Events' && (
+                        <>
+                            <div style={{marginTop: '10px'}}>
+                                <label style={{fontSize:'12px', color:'#94a3b8', display:'block', marginBottom:'5px'}}>
+                                    Event Location
+                                </label>
+                                <div style={{position: 'relative'}}>
+                                    <FaMapMarkerAlt style={{position: 'absolute', top: '12px', left: '10px', color: '#94a3b8'}} />
+                                    <input 
+                                        type="text" 
+                                        placeholder="Enter venue location" 
+                                        value={eventLocation}
+                                        onChange={(e) => setEventLocation(e.target.value)}
+                                        style={{paddingLeft: '35px'}}
+                                    />
+                                </div>
+                            </div>
+
+                            <div style={{marginTop: '10px'}}>
+                                <label style={{fontSize:'12px', color:'#94a3b8', display:'block', marginBottom:'5px'}}>Assigned Photographer</label>
+                                <div style={{
+                                    background: '#0F172A', 
+                                    padding: '10px', 
+                                    borderRadius: '6px', 
+                                    border: '1px solid #334155',
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    gap: '10px',
+                                    color: assignedPhotographer ? 'white' : '#64748B'
+                                }}>
+                                    <FaUserTie style={{color: '#06B6D4'}}/>
+                                    {assignedPhotographer ? assignedPhotographer.name : 'Not selected'}
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
 
-                {/* Order Summary */}
                 <div className="card order-summary">
                     <h3>Order Summary</h3>
                     
                     <div className="cart-items">
                         {cart.length === 0 ? (
-                            <p className="empty-cart-text">No items in cart</p>
-                        ) : (
+                            <p className="empty-cart-text">No items in cart</p> 
+                        ) : ( 
                             cart.map((item) => (
                                 <div key={item.cartId} className="cart-item">
                                     <span>{item.name}</span>
@@ -154,29 +259,26 @@ function POS() {
                             ))
                         )}
                     </div>
-
+                    
                     <div className="cart-footer">
                         <div className="total-row">
                             <span>Total</span>
                             <span className="total-amount">${total.toFixed(2)}</span>
                         </div>
-                        <button className="btn-primary confirm-btn">
-                            Confirm & Print Invoice
-                        </button>
+                        <button className="btn-primary confirm-btn">Confirm & Print Invoice</button>
                     </div>
                 </div>
             </div>
-
         </div>
 
-        {/* 9. Render Modal if Open */}
+        {/* Modal Logic */}
         {showCalendar && (
             <AvailabilityModal 
                 onClose={() => setShowCalendar(false)} 
                 onSelectDate={handleDateSelection}
+                isEventBooking={isEventMode} 
             />
         )}
-
       </div>
     </div>
   );
