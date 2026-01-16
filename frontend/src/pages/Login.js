@@ -35,7 +35,11 @@ function Login() {
                 navigate('/schedule');
             } else if (userRole === 'CASHIER') {
                 navigate('/pos');
+            } else if (userRole === 'EDITOR') {
+                // ✅ UPDATE: Redirect Editors to the Tasks page
+                navigate('/tasks');
             } else {
+                // Admin or others go to Dashboard
                 navigate('/dashboard');
             }
 

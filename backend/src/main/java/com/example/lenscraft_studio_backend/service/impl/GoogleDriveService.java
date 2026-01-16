@@ -12,10 +12,8 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.util.store.FileDataStoreFactory;
 import com.google.api.client.http.FileContent;
-
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.*;
 import java.security.GeneralSecurityException;
 import java.util.Collections;
@@ -38,9 +36,8 @@ public class GoogleDriveService {
 
     private Drive getDriveService() throws IOException, GeneralSecurityException {
         InputStream in = GoogleDriveService.class.getResourceAsStream(CREDENTIALS_FILE_PATH);
-        if (in == null) {
-            throw new FileNotFoundException("Resource not found: " + CREDENTIALS_FILE_PATH);
-        }
+        if (in == null) throw new FileNotFoundException("Resource not found: " + CREDENTIALS_FILE_PATH);
+
         GoogleClientSecrets clientSecrets = GoogleClientSecrets.load(JSON_FACTORY, new InputStreamReader(in));
 
         GoogleAuthorizationCodeFlow flow = new GoogleAuthorizationCodeFlow.Builder(
@@ -49,9 +46,7 @@ public class GoogleDriveService {
                 .setAccessType("offline")
                 .build();
 
-        // Force port 8888 for consistent login
         LocalServerReceiver receiver = new LocalServerReceiver.Builder().setPort(8888).build();
-
         Credential credential = new AuthorizationCodeInstalledApp(flow, receiver).authorize("user");
 
         return new Drive.Builder(GoogleNetHttpTransport.newTrustedTransport(), JSON_FACTORY, credential)
@@ -59,46 +54,34 @@ public class GoogleDriveService {
                 .build();
     }
 
-    public String uploadFileToDrive(MultipartFile multipartFile, String folderName) throws IOException {
-        // 1. Check if folder exists, if not create it
+    // ✅ UPDATED: Now accepts customFileName to match the Order ID format
+    public String uploadFileToDrive(MultipartFile multipartFile, String folderName, String customFileName) throws IOException {
         String folderId = getOrCreateFolder(folderName);
 
-        // 2. Prepare File Metadata (Set Parent to the specific Folder ID)
         com.google.api.services.drive.model.File fileMetadata = new com.google.api.services.drive.model.File();
-        fileMetadata.setName(multipartFile.getOriginalFilename());
+        // Set the name to the Custom Name (e.g., 12_1.png) passed from Controller
+        fileMetadata.setName(customFileName);
         fileMetadata.setParents(Collections.singletonList(folderId));
 
-        // 3. Convert MultipartFile to temp file
         File tempFile = File.createTempFile("upload", null);
         multipartFile.transferTo(tempFile);
         FileContent mediaContent = new FileContent(multipartFile.getContentType(), tempFile);
 
-        // 4. Upload File
         com.google.api.services.drive.model.File file = driveService.files().create(fileMetadata, mediaContent)
                 .setFields("id, webViewLink")
                 .execute();
 
-        // 5. Cleanup
         tempFile.delete();
-
         return file.getId();
     }
 
-    // ✅ NEW: Smart method to find or create folder
-    private String getOrCreateFolder(String folderName) throws IOException {
+    public String getOrCreateFolder(String folderName) throws IOException {
         String query = "mimeType='application/vnd.google-apps.folder' and name='" + folderName + "' and trashed=false";
-
-        FileList result = driveService.files().list()
-                .setQ(query)
-                .setSpaces("drive")
-                .setFields("files(id, name)")
-                .execute();
+        FileList result = driveService.files().list().setQ(query).setSpaces("drive").setFields("files(id, name)").execute();
 
         if (result.getFiles().isEmpty()) {
-            // Folder doesn't exist, create it
             return createFolder(folderName);
         } else {
-            // Folder exists, return its ID
             return result.getFiles().get(0).getId();
         }
     }
@@ -107,10 +90,7 @@ public class GoogleDriveService {
         com.google.api.services.drive.model.File fileMetadata = new com.google.api.services.drive.model.File();
         fileMetadata.setName(folderName);
         fileMetadata.setMimeType("application/vnd.google-apps.folder");
-
-        com.google.api.services.drive.model.File file = driveService.files().create(fileMetadata)
-                .setFields("id")
-                .execute();
+        com.google.api.services.drive.model.File file = driveService.files().create(fileMetadata).setFields("id").execute();
         return file.getId();
     }
 }

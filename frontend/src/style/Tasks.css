@@ -1,127 +1,169 @@
-/* --- LAYOUT --- */
-.kanban-board {
-    display: flex;
-    gap: 25px;
-    height: calc(100vh - 150px);
-    overflow-x: auto;
-    padding-bottom: 20px;
+/* =========================================
+   1. MAIN LAYOUT & GRID
+   ========================================= */
+   .main-content {
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: #0B1120; /* Dark background */
 }
 
-.kanban-column {
-    flex: 1;
-    min-width: 300px;
-    background-color: #0F172A;
-    border-radius: 12px;
-    border: 1px solid #334155;
-    display: flex;
-    flex-direction: column;
+/* The Grid Container - Responsive columns */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding-bottom: 40px;
 }
 
-/* --- COLUMN HEADER --- */
-.column-header {
-    padding: 15px 20px;
+/* =========================================
+   2. TAB NAVIGATION
+   ========================================= */
+.tabs-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
     border-bottom: 1px solid #334155;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1E293B;
-    border-radius: 12px 12px 0 0;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
 }
 
-.column-header h3 {
-    margin: 0;
-    font-size: 16px;
-    color: #F8FAFC;
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    padding: 8px 16px;
+    font-size: 14px;
     font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.count-badge {
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
+.tab-btn:hover {
+    color: white;
+    background-color: #1E293B;
+}
+
+.tab-btn.active {
+    background-color: #3B82F6; /* Blue active state */
     color: white;
 }
 
-.count-orange { background-color: #F59E0B; }
-.count-blue { background-color: #3B82F6; }
-.count-green { background-color: #10B981; }
-
-/* --- TASK LIST --- */
-.task-list {
-    padding: 15px;
-    overflow-y: auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.tab-count {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
 }
 
-.empty-msg {
-    color: #64748B;
-    font-style: italic;
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-/* --- TASK CARD --- */
+/* =========================================
+   3. TASK CARD STYLES
+   ========================================= */
 .task-card {
     background-color: #1E293B;
     border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 15px;
-    transition: transform 0.2s, border-color 0.2s;
-    position: relative;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
 }
 
 .task-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
     border-color: #64748B;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
 }
 
 .card-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
+    align-items: flex-start;
+    margin-bottom: 12px;
 }
 
 .task-client {
-    margin: 0;
-    font-size: 15px;
     color: white;
-    font-weight: 600;
-}
-
-/* Priority Pills */
-.priority-pill {
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
 }
-
-.priority-pill.high { background-color: rgba(239, 68, 68, 0.2); color: #EF4444; }
-.priority-pill.medium { background-color: rgba(245, 158, 11, 0.2); color: #F59E0B; }
-.priority-pill.low { background-color: rgba(59, 130, 246, 0.2); color: #3B82F6; }
 
 .task-event {
     display: block;
     font-size: 13px;
-    color: #94a3b8;
-    margin-bottom: 12px;
+    color: #94A3B8;
+    margin-bottom: 20px;
 }
 
-/* Footer & Actions */
+/* Pills & Badges */
+.priority-pill {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.priority-pill.high { background-color: rgba(239, 68, 68, 0.2); color: #EF4444; }
+.priority-pill.medium { background-color: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+.priority-pill.low { background-color: rgba(59, 130, 246, 0.2); color: #3B82F6; }
+
+.status-pill-small {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: #334155;
+    color: #E2E8F0;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* =========================================
+   4. CARD ACTIONS & FOOTER
+   ========================================= */
+.upload-section {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #0F172A;
+    border-radius: 8px;
+    border: 1px dashed #334155;
+}
+
+.btn-upload-action {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+.btn-upload-action:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
 .task-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-top: 1px solid #334155;
-    padding-top: 10px;
+    padding-top: 15px;
+    margin-top: auto;
 }
 
 .task-date {
@@ -133,43 +175,65 @@
     background-color: #3B82F6;
     border: none;
     color: white;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    font-size: 12px;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s;
 }
-
 .move-btn:hover {
     background-color: #2563EB;
+    transform: scale(1.1);
 }
 
 .done-icon {
     color: #10B981;
     font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
 }
-/* ... (Keep your existing Kanban styles) ... */
 
-/* ✅ NEW NOTIFICATION STYLES */
+/* =========================================
+   5. ALERTS & LOADERS
+   ========================================= */
+.loading-text {
+    color: #94A3B8;
+    font-size: 14px;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #64748B;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+/* Top Notification Banner */
 .notification-banner {
     position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    padding: 15px 25px;
-    border-radius: 8px;
+    z-index: 2000;
+    padding: 12px 24px;
+    border-radius: 50px;
     display: flex;
     align-items: center;
     gap: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    animation: slideDown 0.3s ease-out;
-    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 320px;
     justify-content: space-between;
+    backdrop-filter: blur(10px);
 }
 
 .notification-banner span {
@@ -185,24 +249,141 @@
     cursor: pointer;
     font-size: 16px;
     opacity: 0.8;
+    display: flex;
+    align-items: center;
 }
 .notification-banner button:hover { opacity: 1; }
 
-/* Success Style */
 .notification-banner.success {
-    background-color: #10B981; /* Green */
+    background-color: rgba(16, 185, 129, 0.9);
     border: 1px solid #059669;
 }
-
-/* Error Style */
 .notification-banner.error {
-    background-color: #EF4444; /* Red */
+    background-color: rgba(239, 68, 68, 0.9);
     border: 1px solid #B91C1C;
 }
 
+/* =========================================
+   6. PROGRESS OVERLAY (Center Screen)
+   ========================================= */
+.progress-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    backdrop-filter: blur(4px);
+}
+
+.progress-box {
+    background: #1E293B;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.progress-box h3 {
+    color: white;
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.progress-box p {
+    color: #94A3B8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3B82F6, #2563EB);
+    transition: width 0.3s ease;
+}
+
+/* Animation Keyframes */
 @keyframes slideDown {
     from { top: -50px; opacity: 0; }
     to { top: 20px; opacity: 1; }
 }
+/* ... (Keep your grid & layout styles) ... */
 
-/* ... (Keep existing Card Styles) ... */
+/* Order ID */
+.order-id {
+    font-size: 11px;
+    background-color: #334155;
+    color: #94A3B8;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+/* Uploaded Info Block */
+.uploaded-info {
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.info-row {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: #10B981; font-weight: 600;
+}
+
+/* Icons & Buttons */
+.icon-btn {
+    background-color: #334155;
+    border: none;
+    color: #E2E8F0;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none; /* For link */
+}
+.icon-btn:hover { background-color: #475569; color: white; transform: translateY(-2px); }
+
+.drive-btn { background-color: #EA4335; color: white; }
+.drive-btn:hover { background-color: #C5221F; }
+
+/* Modal */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center;
+    z-index: 5000; backdrop-filter: blur(4px);
+}
+.modal-content {
+    background: #1E293B; padding: 25px; border-radius: 12px; border: 1px solid #334155;
+    width: 300px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+.modal-content h3 { color: white; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+.detail-row { margin-bottom: 10px; color: #E2E8F0; font-size: 14px; }
+.detail-row strong { color: #94A3B8; display: inline-block; width: 60px; }
+.btn-close-modal {
+    width: 100%; padding: 10px; background-color: #3B82F6; color: white;
+    border: none; border-radius: 6px; cursor: pointer; margin-top: 15px; font-weight: 600;
+}
+.btn-close-modal:hover { background-color: #2563EB; }
