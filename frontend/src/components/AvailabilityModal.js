@@ -61,12 +61,19 @@ function AvailabilityModal({ onClose, onSelectDate, isEventBooking }) {
     setSelectedDate(dateStr);
     setSelectedPhotog(null);
     
-    // Fetch booked photographers for this date
+    // Fetch booked photographers for this date from the Database
     if (isEventBooking) {
         setLoading(true);
-        const booked = await getBookedPhotographers(dateStr);
-        setBookedList(booked); 
-        setLoading(false);
+        try {
+            const booked = await getBookedPhotographers(dateStr);
+            // Ensure we are setting an array (handle API response structure)
+            setBookedList(Array.isArray(booked) ? booked : []); 
+        } catch (error) {
+            console.error("Error fetching booked photographers", error);
+            setBookedList([]);
+        } finally {
+            setLoading(false);
+        }
     }
   };
 
@@ -140,6 +147,7 @@ function AvailabilityModal({ onClose, onSelectDate, isEventBooking }) {
                                             return (
                                                 <div 
                                                     key={photog.id} 
+                                                    // ✅ Block selection if booked
                                                     onClick={() => !isBooked && setSelectedPhotog(photog)}
                                                     className={`photog-card ${isBooked ? 'booked' : 'available'} ${selectedPhotog?.id === photog.id ? 'selected' : ''}`}
                                                 >

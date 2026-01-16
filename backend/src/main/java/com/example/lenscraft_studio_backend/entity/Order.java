@@ -3,6 +3,7 @@ package com.example.lenscraft_studio_backend.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
+import java.time.LocalDateTime; // ✅ Added
 import java.util.List;
 
 @Entity
@@ -25,12 +26,13 @@ public class Order {
     private String photographerName;
 
     private String deliveryMethod;
-
-    // Status Flow: Pending -> Confirmed -> Completed -> Editing -> Uploaded
     private String status;
-
-    // ✅ NEW FIELD: Priority (High, Medium, Low)
     private String priority;
+
+    // ✅ NEW METADATA FIELDS
+    private LocalDateTime uploadedAt;
+    private Integer photoCount;
+    private String driveFolderId;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<OrderItem> items;

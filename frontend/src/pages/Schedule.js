@@ -16,7 +16,7 @@ function Schedule() {
   const [filterStatus, setFilterStatus] = useState('All'); 
   const [showFilterMenu, setShowFilterMenu] = useState(false);
 
-  // ✅ NEW: Modal State for viewing details
+  // ✅ Modal State for viewing details
   const [selectedAppointment, setSelectedAppointment] = useState(null);
 
   const handleLogout = () => {
@@ -41,12 +41,14 @@ function Schedule() {
         if (response && response.data) {
             
             const mappedData = response.data.map(order => {
+                const safeItems = order.items || [];
+
                 // Generate Smart Note
                 let noteDetails = '';
                 if (order.deliveryMethod === 'Digital') {
                     noteDetails = 'Digital Delivery Only';
                 } else {
-                    const printItems = order.items
+                    const printItems = safeItems
                         .filter(item => item.category === 'Prints')
                         .map(item => item.serviceName);
                     
@@ -57,8 +59,10 @@ function Schedule() {
                     }
                 }
 
-                // Determine Main Event Name (First item name usually)
-                const mainEventName = order.items && order.items.length > 0 ? order.items[0].serviceName : 'General Shoot';
+                const mainEventName = safeItems.length > 0 ? safeItems[0].serviceName : 'General Shoot';
+
+                // ✅ FIX: Clean the status string (Trim spaces & ensure it's not null)
+                const cleanStatus = order.status ? order.status.trim() : 'Pending';
 
                 return {
                     id: order.id,
@@ -66,26 +70,25 @@ function Schedule() {
                     time: '09:00 AM', 
                     date: order.eventDate, 
                     client: order.clientName,
-                    // ✅ Store Extra Details
                     email: order.clientEmail || 'N/A',
                     phone: order.clientPhone || 'N/A',
                     eventName: mainEventName, 
                     amount: order.totalAmount,
                     delivery: order.deliveryMethod,
-                    items: order.items || [],
-                    
-                    type: order.items && order.items.length > 0 ? order.items[0].category : 'Event', 
+                    items: safeItems,
+                    type: safeItems.length > 0 ? safeItems[0].category : 'Event', 
                     location: order.eventLocation || 'Studio',
                     note: noteDetails,
-                    status: order.status || 'Pending' 
+                    status: cleanStatus // Use cleaned status
                 };
             });
             
+            // Sort by Date
             mappedData.sort((a, b) => new Date(a.date) - new Date(b.date));
             setAppointments(mappedData);
         }
     } catch (error) {
-        console.error("Failed to load schedule");
+        console.error("Failed to load schedule", error);
     } finally {
         setLoading(false);
     }
@@ -97,7 +100,6 @@ function Schedule() {
           setAppointments(prev => prev.map(apt => 
               apt.id === id ? { ...apt, status: newStatus } : apt
           ));
-          // If modal is open, update it too
           if (selectedAppointment && selectedAppointment.id === id) {
               setSelectedAppointment(prev => ({ ...prev, status: newStatus }));
           }
@@ -106,9 +108,15 @@ function Schedule() {
       }
   };
 
+  // ✅ FIX: Robust Filtering Logic (Case Insensitive & Trimmed)
   const filteredAppointments = appointments.filter(apt => {
     if (filterStatus === 'All') return true;
-    return apt.status === filterStatus;
+    
+    // Normalize both values to lowercase for safe comparison
+    const currentStatus = (apt.status || '').toLowerCase().trim();
+    const targetFilter = filterStatus.toLowerCase().trim();
+    
+    return currentStatus === targetFilter;
   });
 
   return (
@@ -158,7 +166,6 @@ function Schedule() {
                             <div className="info-header">
                                 <div>
                                     <h3 className="client-name">{apt.client}</h3>
-                                    {/* Show specific Event Name instead of just Category */}
                                     <span className="event-name">{apt.eventName}</span>
                                     <span className="event-category-tag">{apt.type}</span>
                                 </div>
@@ -181,11 +188,9 @@ function Schedule() {
                                 <span>{apt.location}</span>
                             </div>
 
-                            {/* Action Row */}
                             <div className="card-actions">
                                 {apt.note && <span className="note-text">{apt.note}</span>}
                                 
-                                {/* ✅ VIEW DETAILS BUTTON */}
                                 <button className="btn-view-details" onClick={() => setSelectedAppointment(apt)}>
                                     <FaInfoCircle /> View Details
                                 </button>
@@ -195,7 +200,7 @@ function Schedule() {
                 ))
             ) : (
                 <div style={{textAlign:'center', marginTop:'50px', color:'#64748B'}}>
-                    <h3>No appointments found.</h3>
+                    <h3>No appointments found for "{filterStatus}".</h3>
                 </div>
             )}
         </div>
@@ -212,7 +217,6 @@ function Schedule() {
                     </div>
                     
                     <div className="modal-body-scroll">
-                        {/* Event Info */}
                         <div className="detail-group">
                             <label>Event</label>
                             <h3>{selectedAppointment.eventName}</h3>
@@ -238,7 +242,6 @@ function Schedule() {
 
                         <div className="divider"></div>
 
-                        {/* Client Info */}
                         <h4>Client Information</h4>
                         <div className="client-info-box">
                             <p><strong>Name:</strong> {selectedAppointment.client}</p>
@@ -248,7 +251,6 @@ function Schedule() {
 
                         <div className="divider"></div>
 
-                        {/* Order Info */}
                         <h4>Order Details</h4>
                         <div className="detail-row-group">
                             <div className="detail-item">
@@ -267,7 +269,6 @@ function Schedule() {
                             </div>
                         </div>
 
-                        {/* Item List */}
                         <h4 style={{marginTop: '15px'}}>Items / Services</h4>
                         <ul className="item-list">
                             {selectedAppointment.items.map((item, idx) => (

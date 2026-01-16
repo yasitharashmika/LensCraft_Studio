@@ -1,0 +1,121 @@
+.upload-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 360px;
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    max-height: 450px; /* Limit height so it doesn't cover whole screen */
+}
+
+.upload-widget.minimized {
+    height: 60px;
+    overflow: hidden;
+}
+
+/* Header */
+.widget-header {
+    background-color: #0F172A;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid #334155;
+    flex-shrink: 0;
+}
+
+.widget-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.widget-title { color: white; font-size: 14px; font-weight: 600; }
+.widget-subtitle { color: #94A3B8; font-size: 11px; margin-top: 2px; }
+
+.widget-controls button {
+    background: none; border: none; color: #94A3B8;
+    margin-left: 10px; cursor: pointer; font-size: 14px;
+}
+.widget-controls button:hover { color: white; }
+
+/* List Body */
+.widget-body {
+    padding: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* Individual Row */
+.file-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid #334155;
+    background-color: #1E293B;
+}
+.file-row:last-child { border-bottom: none; }
+
+.file-icon {
+    width: 24px;
+    display: flex;
+    justify-content: center;
+    margin-right: 12px;
+}
+
+.file-details {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.file-name {
+    color: #E2E8F0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.file-progress-bg {
+    width: 100%;
+    height: 4px;
+    background-color: #334155;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.file-progress-fill {
+    height: 100%;
+    background-color: #3B82F6;
+    transition: width 0.2s linear;
+}
+.file-progress-fill.success { background-color: #10B981; }
+.file-progress-fill.error { background-color: #EF4444; }
+
+.file-percent {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-left: 10px;
+    min-width: 30px;
+    text-align: right;
+}
+
+/* Icons */
+.icon-spin { animation: spin 1.5s linear infinite; color: #3B82F6; font-size: 16px; }
+.icon-success { color: #10B981; font-size: 16px; }
+.icon-error { color: #EF4444; font-size: 16px; }
+.icon-pending { color: #64748B; font-weight: bold; font-size: 14px; letter-spacing: -2px; }
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Custom Scrollbar */
+.widget-body::-webkit-scrollbar { width: 6px; }
+.widget-body::-webkit-scrollbar-track { background: #0F172A; }
+.widget-body::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }

@@ -94,8 +94,46 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
-    // Stubbed methods
-    @Override public ResponseEntity<?> checkAvailability(String date) { return null; }
-    @Override public ResponseEntity<?> getBookedPhotographers(String date) { return null; }
-    @Override public ResponseEntity<?> getPhotographerSchedule(String name) { return null; }
+    @Override public ResponseEntity<?> checkAvailability(String date) {
+        // Always return true here, specific filtering happens via getBookedPhotographers
+        return ResponseEntity.ok(ResponseDTO.builder().data(true).responseCode(HttpStatus.OK).build());
+    }
+
+    @Override
+    public ResponseEntity<?> getBookedPhotographers(String date) {
+        try {
+            if (date == null || date.isEmpty()) {
+                return ResponseEntity.badRequest().body(ResponseDTO.builder().message("Date is required").build());
+            }
+            LocalDate eventDate = LocalDate.parse(date);
+            List<String> bookedPhotographers = orderRepository.findBookedPhotographers(eventDate);
+            return ResponseEntity.ok(ResponseDTO.builder()
+                    .data(bookedPhotographers)
+                    .message("Fetched booked photographers")
+                    .responseCode(HttpStatus.OK)
+                    .build());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(ResponseDTO.builder().message("Error fetching bookings: " + e.getMessage()).build());
+        }
+    }
+
+    // ✅ FIX: Use the new Case-Insensitive query
+    @Override
+    public ResponseEntity<?> getPhotographerSchedule(String name) {
+        try {
+            // Trim whitespace to avoid mismatch (e.g. "Name " vs "Name")
+            String cleanName = (name != null) ? name.trim() : "";
+
+            // Use the custom query that ignores case and sorts by date
+            List<Order> schedule = orderRepository.findPhotographerSchedule(cleanName);
+
+            return ResponseEntity.ok(ResponseDTO.builder()
+                    .data(schedule)
+                    .responseCode(HttpStatus.OK)
+                    .build());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
 }
