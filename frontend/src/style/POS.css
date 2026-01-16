@@ -2,7 +2,7 @@
 .pos-layout {
     display: flex;
     gap: 30px;
-    height: calc(100vh - 150px);
+    height: calc(100vh - 150px); /* Adjust based on header height */
 }
 
 /* --- LEFT SIDE (SERVICES) --- */
@@ -43,17 +43,38 @@
     font-weight: 600;
 }
 
-/* Grid of Cards */
+/* Section Title */
+.section-title {
+    margin-top: 0;
+    color: #F8FAFC;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* --- GRID OF CARDS (Hidden Scrollbar Fix) --- */
 .service-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 15px;
+    
+    /* Enable Scrolling */
     overflow-y: auto;
     
-    /* FIX: Added padding on all sides so borders/shadows don't get cut off */
+    /* Padding to prevent shadows getting cut off */
     padding: 10px; 
+
+    /* ✅ HIDE SCROLLBAR (Firefox) */
+    scrollbar-width: none; 
+    /* ✅ HIDE SCROLLBAR (IE and Edge) */
+    -ms-overflow-style: none; 
 }
 
+/* ✅ HIDE SCROLLBAR (Chrome, Safari, Opera) */
+.service-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual Card Styling */
 .service-card {
     background-color: #0F172A; 
     border: 1px solid #334155;
@@ -62,13 +83,23 @@
     text-align: center;
     cursor: pointer;
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .service-card:hover {
     transform: translateY(-3px);
     border-color: #06B6D4;
-    /* Optional: Add shadow to make it pop */
     box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+.service-card.selected-card {
+    border-color: #3B82F6; 
+    background-color: rgba(59, 130, 246, 0.1); 
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    transform: translateY(-3px);
 }
 
 .service-icon {
@@ -107,6 +138,7 @@
     font-size: 14px;
     margin-bottom: 10px;
     cursor: pointer;
+    user-select: none;
 }
 
 .checkbox-container input {
@@ -117,27 +149,26 @@
     accent-color: #06B6D4; 
 }
 
-.qty-input {
-    width: 100%;
-    background-color: #0F172A;
-    border: 1px solid #334155;
-    color: white;
-    padding: 10px;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-.qty-input:focus {
-    outline: 2px solid #06B6D4;
-    border-color: transparent;
-}
-
-/* --- RIGHT SIDE (CART) --- */
+/* --- RIGHT SIDE (CART & FORMS) --- */
 .pos-right {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    overflow-y: auto; /* Allow right side to scroll if forms are long */
+    padding-right: 5px; /* Tiny padding for aesthetic */
+}
+
+/* Hide scrollbar on right side too if desired */
+.pos-right::-webkit-scrollbar {
+    width: 6px;
+}
+.pos-right::-webkit-scrollbar-track {
+    background: transparent;
+}
+.pos-right::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
 }
 
 .client-form h3, .order-summary h3 {
@@ -145,6 +176,26 @@
     font-size: 16px;
     color: #cbd5e1;
     margin-bottom: 15px;
+}
+
+/* Inputs */
+.card input[type="text"], 
+.card input[type="email"], 
+.card input[type="date"] {
+    width: 100%;
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.card input:focus {
+    border-color: #06B6D4;
 }
 
 /* Cart Items Area */
@@ -157,6 +208,15 @@
     border-top: 1px solid #334155;
     border-bottom: 1px solid #334155;
     padding: 10px 0;
+}
+
+/* Custom Scrollbar for Cart Items */
+.cart-items::-webkit-scrollbar {
+    width: 4px;
+}
+.cart-items::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
 }
 
 .cart-item {
@@ -231,11 +291,17 @@
     font-size: 16px;
     margin-top: 10px;
 }
-/* Add this to your POS.css */
 
-.service-card.selected-card {
-    border-color: #3B82F6; /* Bright Blue Border */
-    background-color: rgba(59, 130, 246, 0.1); /* Slight Blue Tint */
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
-    transform: translateY(-3px);
+/* Delivery Toggle Buttons */
+.delivery-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.toggle-option {
+    transition: all 0.2s;
+}
+
+.toggle-option:hover {
+    border-color: #06B6D4 !important;
 }

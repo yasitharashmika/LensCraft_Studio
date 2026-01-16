@@ -1,34 +1,41 @@
-import React, { useState } from 'react';
-import { FaChevronLeft, FaChevronRight, FaCheckCircle, FaTimesCircle, FaTimes, FaStore } from 'react-icons/fa';
+import React, { useState, useEffect } from 'react';
+import { FaChevronLeft, FaChevronRight, FaCheckCircle, FaTimesCircle, FaTimes, FaStore, FaUserTie, FaBan } from 'react-icons/fa';
+import { getBookedPhotographers, getAllStaff } from '../services/api'; 
 import '../style/AvailabilityModal.css';
 
-// 1. Accept new prop: isEventBooking
 function AvailabilityModal({ onClose, onSelectDate, isEventBooking }) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedPhotog, setSelectedPhotog] = useState(null);
+  
+  // State for Dynamic Data
+  const [photographers, setPhotographers] = useState([]); 
+  const [bookedList, setBookedList] = useState([]); 
+  const [loading, setLoading] = useState(false);
 
-  // Mock Data
-  const availabilityData = {
-    '2024-01-15': { status: 'Full', photographers: [] },
-    '2024-01-20': { 
-        status: 'Partial', 
-        photographers: [
-            { id: 1, name: 'Sarah Johnson', status: 'Booked' },
-            { id: 2, name: 'Michael Chen', status: 'Available' },
-            { id: 3, name: 'Mike Photo', status: 'Available' }
-        ] 
-    },
-    '2024-01-25': { 
-        status: 'Available', 
-        photographers: [
-            { id: 1, name: 'Sarah Johnson', status: 'Available' },
-            { id: 2, name: 'Michael Chen', status: 'Available' },
-            { id: 3, name: 'Mike Photo', status: 'Available' }
-        ] 
-    }
-  };
+  // ✅ FIX: Fetch and Filter Photographers Correctly
+  useEffect(() => {
+    const fetchStaff = async () => {
+        try {
+            const response = await getAllStaff();
+            console.log("All Staff Response:", response); // Debugging log
 
+            if (response && response.data) {
+                // ✅ FIX: Convert role to uppercase to match database ("PHOTOGRAPHER")
+                const photogs = response.data.filter(user => 
+                    user.role && user.role.toUpperCase() === 'PHOTOGRAPHER'
+                );
+                setPhotographers(photogs);
+            }
+        } catch (error) {
+            console.error("Failed to load staff:", error);
+        }
+    };
+
+    fetchStaff();
+  }, []);
+
+  // --- CALENDAR LOGIC ---
   const nextMonth = () => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1));
   const prevMonth = () => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1));
 
@@ -48,24 +55,20 @@ function AvailabilityModal({ onClose, onSelectDate, isEventBooking }) {
     return `${year}-${month < 10 ? '0' + month : month}-${day < 10 ? '0' + day : day}`;
   };
 
-  const handleDateClick = (day) => {
+  // --- HANDLE DATE CLICK ---
+  const handleDateClick = async (day) => {
     const dateStr = formatDate(day);
     setSelectedDate(dateStr);
     setSelectedPhotog(null);
+    
+    // Fetch booked photographers for this date
+    if (isEventBooking) {
+        setLoading(true);
+        const booked = await getBookedPhotographers(dateStr);
+        setBookedList(booked); 
+        setLoading(false);
+    }
   };
-
-  const defaultPhotographers = [
-    { id: 1, name: 'Sarah Johnson', status: 'Available' },
-    { id: 2, name: 'Michael Chen', status: 'Available' },
-    { id: 3, name: 'Mike Photo', status: 'Available' }
-  ];
-
-  const currentData = selectedDate ? availabilityData[selectedDate] : null;
-  const currentStatus = currentData ? currentData.status : 'Available'; // Default to Available if no data
-  
-  const currentPhotographers = currentData 
-    ? currentData.photographers 
-    : defaultPhotographers;
 
   return (
     <div className="modal-overlay">
@@ -101,79 +104,94 @@ function AvailabilityModal({ onClose, onSelectDate, isEventBooking }) {
                     {[...Array(days)].map((_, i) => {
                         const day = i + 1;
                         const dateStr = formatDate(day);
-                        const status = availabilityData[dateStr]?.status || 'Available';
                         const isSelected = selectedDate === dateStr;
 
                         return (
                             <div 
                                 key={day} 
-                                className={`cal-day ${status.toLowerCase()} ${isSelected ? 'selected' : ''}`}
+                                className={`cal-day ${isSelected ? 'selected' : ''}`}
                                 onClick={() => handleDateClick(day)}
                             >
                                 {day}
-                                {status === 'Full' && <span className="dot red"></span>}
-                                {status === 'Partial' && <span className="dot orange"></span>}
                             </div>
                         );
                     })}
-                </div>
-                
-                <div className="cal-legend">
-                    <span className="legend-item"><span className="dot green"></span> Available</span>
-                    <span className="legend-item"><span className="dot orange"></span> Limited</span>
-                    <span className="legend-item"><span className="dot red"></span> Full</span>
                 </div>
             </div>
 
             {/* RIGHT: INFO PANEL */}
             <div className="photographer-section">
-                <h3>{selectedDate ? `Status: ${currentStatus}` : 'Select a Date'}</h3>
+                <h3>{selectedDate ? `Date: ${selectedDate}` : 'Select a Date'}</h3>
                 
-                {/* 2. CONDITIONAL RENDERING */}
-                {isEventBooking ? (
-                    // SHOW PHOTOGRAPHER LIST (Only for Events)
-                    <div className="photographer-list">
-                        {currentPhotographers.map((photog) => (
-                            <div 
-                                key={photog.id} 
-                                onClick={() => photog.status === 'Available' && setSelectedPhotog(photog)}
-                                className={`photog-card ${photog.status.toLowerCase()} ${selectedPhotog?.id === photog.id ? 'selected' : ''}`}
-                            >
-                                <div className="photog-info">
-                                    <div className="avatar-small">{photog.name.charAt(0)}</div>
-                                    <span>{photog.name}</span>
-                                </div>
-                                <div className="status-pill">
-                                    {photog.status === 'Available' ? <FaCheckCircle /> : <FaTimesCircle />}
-                                    {photog.status}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                {loading ? (
+                    <p style={{color: '#94a3b8', fontStyle: 'italic', marginTop: '20px'}}>Checking availability...</p>
                 ) : (
-                    // SHOW SIMPLE STUDIO STATUS (For QuickID/Prints)
-                    <div className="studio-status-box">
-                        <div className={`status-icon-large ${currentStatus.toLowerCase()}`}>
-                            <FaStore />
-                        </div>
-                        <p>
-                            {currentStatus === 'Full' 
-                                ? "The studio is fully booked on this date." 
-                                : "The studio is open for walk-ins and appointments."}
-                        </p>
-                    </div>
+                    <>
+                        {/* EVENT BOOKING: SHOW PHOTOGRAPHERS */}
+                        {isEventBooking ? (
+                            <div className="photographer-list">
+                                {selectedDate ? (
+                                    photographers.length > 0 ? (
+                                        // Map through the fetched photographers
+                                        photographers.map((photog) => {
+                                            // Check if this photographer is booked
+                                            const isBooked = bookedList.includes(photog.name);
+
+                                            return (
+                                                <div 
+                                                    key={photog.id} 
+                                                    onClick={() => !isBooked && setSelectedPhotog(photog)}
+                                                    className={`photog-card ${isBooked ? 'booked' : 'available'} ${selectedPhotog?.id === photog.id ? 'selected' : ''}`}
+                                                >
+                                                    <div className="photog-info">
+                                                        <div className="avatar-small">
+                                                            {isBooked ? <FaBan /> : <FaUserTie />}
+                                                        </div>
+                                                        <span style={{textDecoration: isBooked ? 'line-through' : 'none'}}>
+                                                            {photog.name}
+                                                        </span>
+                                                    </div>
+                                                    <div className="status-pill">
+                                                        {isBooked ? (
+                                                            <><FaTimesCircle /> Booked</>
+                                                        ) : (
+                                                            <><FaCheckCircle /> Available</>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })
+                                    ) : (
+                                        <p style={{color: '#64748B', textAlign: 'center', marginTop: '20px'}}>
+                                            No photographers found in database.
+                                        </p>
+                                    )
+                                ) : (
+                                    <p style={{color: '#64748B'}}>Please pick a date first.</p>
+                                )}
+                            </div>
+                        ) : (
+                            // STANDARD BOOKING (Non-Event)
+                            <div className="studio-status-box">
+                                <div className="status-icon-large available">
+                                    <FaStore />
+                                </div>
+                                <p>The studio is open for this date.</p>
+                            </div>
+                        )}
+                    </>
                 )}
 
-                {/* 3. CONFIRM BUTTON */}
+                {/* CONFIRM BUTTON */}
                 {selectedDate && (
                     <button 
                         className="btn-primary select-date-btn"
                         onClick={() => onSelectDate(selectedDate, selectedPhotog)}
-                        // Disable if Event and no Photog selected. OR if Date is Full.
-                        disabled={(isEventBooking && !selectedPhotog) || currentStatus === 'Full'}
+                        // Disable if Event mode AND no photographer selected
+                        disabled={isEventBooking && !selectedPhotog}
                         style={{
-                            opacity: (isEventBooking && !selectedPhotog) || currentStatus === 'Full' ? 0.5 : 1,
-                            cursor: 'pointer'
+                            opacity: (isEventBooking && !selectedPhotog) ? 0.5 : 1,
+                            cursor: (isEventBooking && !selectedPhotog) ? 'not-allowed' : 'pointer'
                         }}
                     >
                         {isEventBooking 

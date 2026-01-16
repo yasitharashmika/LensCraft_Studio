@@ -1,67 +1,78 @@
-/* Layout for the Kanban Board */
+/* --- LAYOUT --- */
 .kanban-board {
     display: flex;
-    gap: 20px;
-    height: calc(100vh - 180px); /* Fill remaining space */
-    overflow-x: auto; /* Allow horizontal scroll on small screens */
+    gap: 25px;
+    height: calc(100vh - 150px);
+    overflow-x: auto;
+    padding-bottom: 20px;
 }
 
-/* --- COLUMNS --- */
 .kanban-column {
     flex: 1;
-    min-width: 300px; /* Ensure columns don't get too skinny */
-    background-color: transparent; /* Clean look */
+    min-width: 300px;
+    background-color: #0F172A;
+    border-radius: 12px;
+    border: 1px solid #334155;
     display: flex;
     flex-direction: column;
 }
 
+/* --- COLUMN HEADER --- */
 .column-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #334155;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    padding: 0 5px;
+    background-color: #1E293B;
+    border-radius: 12px 12px 0 0;
 }
 
 .column-header h3 {
+    margin: 0;
     font-size: 16px;
+    color: #F8FAFC;
+    font-weight: 600;
+}
+
+.count-badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
     font-weight: 700;
     color: white;
-    margin: 0;
 }
 
-/* Circular Count Badges (The numbers next to titles) */
-.count-badge {
-    background-color: #334155;
-    color: #cbd5e1;
-    font-size: 12px;
-    font-weight: bold;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.count-orange { background-color: #F59E0B; }
+.count-blue { background-color: #3B82F6; }
+.count-green { background-color: #10B981; }
 
-.count-orange { color: #F59E0B; background: rgba(245, 158, 11, 0.1); }
-.count-blue { color: #3B82F6; background: rgba(59, 130, 246, 0.1); }
-.count-green { color: #10B981; background: rgba(16, 185, 129, 0.1); }
-
-/* --- TASK CARDS --- */
+/* --- TASK LIST --- */
 .task-list {
+    padding: 15px;
+    overflow-y: auto;
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
+.empty-msg {
+    color: #64748B;
+    font-style: italic;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* --- TASK CARD --- */
 .task-card {
-    background-color: #1E293B; /* Dark Card Bg */
+    background-color: #1E293B;
     border: 1px solid #334155;
     border-radius: 8px;
-    padding: 20px;
-    cursor: pointer;
+    padding: 15px;
     transition: transform 0.2s, border-color 0.2s;
+    position: relative;
 }
 
 .task-card:hover {
@@ -69,24 +80,48 @@
     border-color: #64748B;
 }
 
-.task-client {
-    margin: 0 0 5px 0;
-    font-size: 16px;
-    color: white;
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
 }
+
+.task-client {
+    margin: 0;
+    font-size: 15px;
+    color: white;
+    font-weight: 600;
+}
+
+/* Priority Pills */
+.priority-pill {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.priority-pill.high { background-color: rgba(239, 68, 68, 0.2); color: #EF4444; }
+.priority-pill.medium { background-color: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+.priority-pill.low { background-color: rgba(59, 130, 246, 0.2); color: #3B82F6; }
 
 .task-event {
+    display: block;
     font-size: 13px;
     color: #94a3b8;
-    display: block;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
-/* Footer: Date & Priority */
+/* Footer & Actions */
 .task-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-top: 1px solid #334155;
+    padding-top: 10px;
 }
 
 .task-date {
@@ -94,36 +129,80 @@
     color: #64748B;
 }
 
-/* --- PRIORITY BADGES --- */
-.priority-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 4px;
-    text-transform: uppercase;
+.move-btn {
+    background-color: #3B82F6;
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
 }
 
-/* High Priority (Red) */
-.badge-high {
-    background-color: rgba(239, 68, 68, 0.1);
-    color: #EF4444;
+.move-btn:hover {
+    background-color: #2563EB;
 }
 
-/* Medium Priority (Orange) */
-.badge-medium {
-    background-color: rgba(245, 158, 11, 0.1);
-    color: #F59E0B;
-}
-
-/* Low Priority (Green/Teal) */
-.badge-low {
-    background-color: rgba(16, 185, 129, 0.1);
+.done-icon {
     color: #10B981;
+    font-size: 14px;
+}
+/* ... (Keep your existing Kanban styles) ... */
+
+/* ✅ NEW NOTIFICATION STYLES */
+.notification-banner {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: slideDown 0.3s ease-out;
+    min-width: 300px;
+    justify-content: space-between;
 }
 
-/* Completed (Solid Green/Teal for Uploaded column) */
-.badge-completed {
-    background-color: rgba(16, 185, 129, 0.1);
-    color: #10B981;
-    border: 1px solid rgba(16, 185, 129, 0.3);
+.notification-banner span {
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
 }
+
+.notification-banner button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0.8;
+}
+.notification-banner button:hover { opacity: 1; }
+
+/* Success Style */
+.notification-banner.success {
+    background-color: #10B981; /* Green */
+    border: 1px solid #059669;
+}
+
+/* Error Style */
+.notification-banner.error {
+    background-color: #EF4444; /* Red */
+    border: 1px solid #B91C1C;
+}
+
+@keyframes slideDown {
+    from { top: -50px; opacity: 0; }
+    to { top: 20px; opacity: 1; }
+}
+
+/* ... (Keep existing Card Styles) ... */

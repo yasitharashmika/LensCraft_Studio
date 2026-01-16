@@ -1,21 +1,26 @@
-import React from 'react';
-import Sidebar from '../components/Sidebar';
-import { useNavigate, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import Layout from '../components/Layout'; // ✅ Import Layout
 import StatsCards from '../components/StatsCards';    
 import RevenueChart from '../components/RevenueChart'; 
 import RecentOrders from '../components/RecentOrders'; 
 import '../style/Dashboard.css';
 
 function Dashboard() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  
-  // Get the role passed from Login (default to Admin if undefined)
-  const userRole = location.state?.role || 'Admin';
+  // We don't need useNavigate or handleLogout here anymore (Layout handles it)
 
-  const handleLogout = () => {
-    navigate('/');
-  };
+  // ✅ Get User Info for the Welcome Message
+  const [user, setUser] = useState({ name: 'User', role: 'Admin' });
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch (e) {
+        console.error("Failed to load user data");
+      }
+    }
+  }, []);
 
   // Get today's date for the header
   const today = new Date().toLocaleDateString('en-US', { 
@@ -26,35 +31,31 @@ function Dashboard() {
   });
 
   return (
-    <div className="dashboard-container">
-      {/* 1. Sidebar with Role and Logout handler */}
-      <Sidebar role={userRole} onLogout={handleLogout} />
+    // ✅ Wrap everything in Layout
+    <Layout>
+      <header className="dashboard-header">
+          <div>
+              <h1>Dashboard</h1>
+              {/* Show actual User Name and Role */}
+              <p>Welcome back, {user.name} <span style={{color: '#64748B'}}>({user.role})</span></p>
+          </div>
+          <div className="date-display">
+              {today}
+          </div>
+      </header>
+      
+      {/* Dashboard Widgets Section */}
+      <div className="content-area">
+          {/* Top Row: 4 Statistics Cards */}
+          <StatsCards />
 
-      {/* 2. Main Content Area */}
-      <div className="main-content">
-        <header className="dashboard-header">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Welcome back, {userRole}</p>
-            </div>
-            <div className="date-display">
-                {today}
-            </div>
-        </header>
-        
-        {/* 3. Dashboard Widgets Section */}
-        <div className="content-area">
-            {/* Top Row: 4 Statistics Cards */}
-            <StatsCards />
+          {/* Middle Row: Revenue Chart */}
+          <RevenueChart />
 
-            {/* Middle Row: Revenue Chart */}
-            <RevenueChart />
-
-            {/* Bottom Row: Recent Orders Table */}
-            <RecentOrders />
-        </div>
+          {/* Bottom Row: Recent Orders Table */}
+          <RecentOrders />
       </div>
-    </div>
+    </Layout>
   );
 }
 

@@ -14,6 +14,23 @@
     color: white;
 }
 
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 15px;
+}
+
+.modal-header h2 { margin: 0 0 5px 0; font-size: 20px; }
+.modal-header p { margin: 0; color: #94a3b8; font-size: 14px; }
+
+.close-icon-btn {
+    background: transparent; border: none; color: #94a3b8; font-size: 20px; cursor: pointer;
+}
+.close-icon-btn:hover { color: white; }
+
 .availability-layout {
     display: flex;
     gap: 30px;
@@ -28,62 +45,32 @@
     margin-bottom: 20px;
 }
 .cal-nav h3 { margin: 0; }
-.nav-btn { background: none; border: none; color: white; cursor: pointer; }
+.nav-btn { background: none; border: none; color: white; cursor: pointer; font-size: 18px; }
 
-/* --- FIXED GRID LAYOUT (Prevents Jumping) --- */
+/* --- FIXED GRID LAYOUT --- */
 .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    
-    /* Force 7 specific rows: 
-       Row 1 = 30px (Headers)
-       Rows 2-7 = 40px (Dates) 
-       This keeps the height constant even for shorter months. */
     grid-template-rows: 30px repeat(6, 40px);
-    
     gap: 10px;
     text-align: center;
     margin-bottom: 20px;
 }
 
 .cal-day-name {
-    color: #94a3b8; 
-    font-size: 13px; 
-    font-weight: 600; 
-    /* Center the text vertically within the 30px row */
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #94a3b8; font-size: 13px; font-weight: 600; 
+    display: flex; align-items: center; justify-content: center;
 }
 
 .cal-day {
-    height: 100%; /* Fill the fixed 40px row */
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-    justify-content: center;
-    border-radius: 8px; 
-    cursor: pointer; 
-    position: relative;
-    background: #0F172A; 
-    border: 1px solid #334155; 
-    transition: all 0.2s;
+    height: 100%; display: flex; flex-direction: column; 
+    align-items: center; justify-content: center;
+    border-radius: 8px; cursor: pointer; position: relative;
+    background: #0F172A; border: 1px solid #334155; transition: all 0.2s;
 }
 
 .cal-day:hover { border-color: #3B82F6; }
 .cal-day.selected { background: #3B82F6; color: white; border-color: #3B82F6; }
-.cal-day.full { opacity: 0.5; cursor: not-allowed; }
-
-/* Status Dots */
-.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-.cal-day .dot { position: absolute; bottom: 4px; }
-.red { background: #EF4444; }
-.orange { background: #F59E0B; }
-.green { background: #10B981; }
-
-.cal-legend { margin-top: 20px; display: flex; gap: 15px; font-size: 12px; color: #94a3b8; justify-content: center;}
-.legend-item { display: flex; align-items: center; gap: 5px; }
-
 
 /* --- PHOTOGRAPHER LIST SECTION --- */
 .photographer-section {
@@ -95,35 +82,45 @@
     display: flex; flex-direction: column;
 }
 
-.photographer-section h3 { margin-top: 0; font-size: 16px; margin-bottom: 15px; }
+.photographer-section h3 { margin-top: 0; font-size: 16px; margin-bottom: 15px; color: #F8FAFC; }
 
 .photographer-list {
-    flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 300px;
 }
 
+/* Photographer Card Styles */
 .photog-card {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px; border-radius: 8px; background: #1E293B; border: 1px solid #334155;
-    cursor: pointer;
-    transition: all 0.2s;
+    padding: 12px; border-radius: 8px; background: #1E293B; border: 1px solid #334155;
+    cursor: pointer; transition: all 0.2s;
 }
 
 .photog-card:hover { border-color: #64748B; }
 
-.photog-card.booked { opacity: 0.5; cursor: not-allowed; }
-
 /* Highlight Selected Photographer */
 .photog-card.selected {
-    background-color: rgba(59, 130, 246, 0.1);
-    border: 2px solid #3B82F6;
+    background-color: rgba(59, 130, 246, 0.15);
+    border: 1px solid #3B82F6;
 }
+
+/* --- BOOKED STATE (Red/Disabled) --- */
+.photog-card.booked {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.photog-card.booked:hover { border-color: rgba(239, 68, 68, 0.3); }
 
 .photog-info { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+
 .avatar-small {
-    width: 24px; height: 24px; background: #6366f1; border-radius: 50%;
-    display: flex; justify-content: center; align-items: center; font-size: 12px;
+    width: 28px; height: 28px; background: #334155; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; font-size: 14px; color: #cbd5e1;
 }
 
+/* Status Pills */
 .status-pill {
     font-size: 11px; display: flex; align-items: center; gap: 5px;
     padding: 4px 8px; border-radius: 12px; font-weight: 600;
@@ -135,34 +132,13 @@
 .select-date-btn {
     margin-top: 20px; width: 100%; padding: 12px;
 }
-/* ... Keep all existing styles ... */
 
-/* --- NEW: STUDIO STATUS BOX (For Non-Events) --- */
+/* Studio Status Box (For Non-Events) */
 .studio-status-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #cbd5e1;
-    padding: 20px;
-    background: #1E293B;
-    border-radius: 8px;
-    border: 1px solid #334155;
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; color: #cbd5e1;
+    padding: 20px; background: #1E293B; border-radius: 8px; border: 1px solid #334155;
     margin-bottom: 20px;
 }
 
-.status-icon-large {
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.status-icon-large.available, 
-.status-icon-large.partial {
-    color: #10B981; /* Green */
-}
-
-.status-icon-large.full {
-    color: #EF4444; /* Red */
-}
+.status-icon-large { font-size: 40px; margin-bottom: 15px; color: #10B981; }

@@ -1,0 +1,86 @@
+/* Reusing the overlay from DeleteModal to ensure consistency */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.success-modal {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 30px;
+    width: 380px;
+    max-width: 90%;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: scaleUp 0.2s ease-out;
+}
+
+/* Green Check Icon */
+.success-icon-wrapper {
+    background: rgba(16, 185, 129, 0.15); /* Green tint */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+}
+
+.success-icon-wrapper svg {
+    color: #10B981; /* Green color */
+    font-size: 28px;
+}
+
+.modal-content h3 {
+    color: white;
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.modal-content p {
+    color: #94a3b8;
+    margin: 0 0 25px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Success Button */
+.btn-success-close {
+    background: #10B981;
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-success-close:hover {
+    background: #059669;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

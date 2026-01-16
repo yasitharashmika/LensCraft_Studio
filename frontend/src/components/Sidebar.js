@@ -5,19 +5,29 @@ import {
     FaSignOutAlt, FaUserCircle, FaFileInvoiceDollar, 
     FaUserShield, FaIndent, FaOutdent 
 } from 'react-icons/fa'; 
-import logo from '../assets/logo.png'; // 1. IMPORT YOUR LOGO
+import logo from '../assets/logo.png'; 
 import '../style/Sidebar.css'; 
 
-function Sidebar({ role, onLogout }) {
+function Sidebar({ onLogout }) {
   const location = useLocation(); 
   const [collapsed, setCollapsed] = useState(false);
+  
+  // Get User from LocalStorage
+  const [currentUser, setCurrentUser] = useState(() => {
+      const storedUser = localStorage.getItem('user');
+      return storedUser ? JSON.parse(storedUser) : { name: 'Guest', role: 'Staff' };
+  });
 
   const isActive = (path) => location.pathname === path ? 'nav-item active' : 'nav-item';
 
+  // Handle CSS variable for sidebar width (for main content adjustment)
   useEffect(() => {
     const width = collapsed ? '80px' : '260px';
     document.documentElement.style.setProperty('--sidebar-width', width);
   }, [collapsed]);
+
+  const userRole = currentUser.role ? currentUser.role.toUpperCase() : '';
+  const displayRole = userRole.charAt(0).toUpperCase() + userRole.slice(1).toLowerCase();
 
   return (
     <div className={`sidebar ${collapsed ? 'collapsed' : ''}`}>
@@ -25,9 +35,7 @@ function Sidebar({ role, onLogout }) {
       {/* HEADER */}
       <div className="sidebar-header">
         <div className="logo-section">
-            {/* 2. USE THE IMAGE TAG HERE */}
             <img src={logo} alt="LensCraft" className="sidebar-logo-img" />
-            
             {!collapsed && <h2 className="logo-text">LensCraft</h2>}
         </div>
         
@@ -38,14 +46,19 @@ function Sidebar({ role, onLogout }) {
 
       {/* NAVIGATION MENU */}
       <div className="nav-menu">
-        <Link to="/dashboard" style={{ textDecoration: 'none' }} title="Dashboard">
-            <div className={isActive('/dashboard')}>
-                <FaHome className="nav-icon" />
-                {!collapsed && <span>Dashboard</span>}
-            </div>
-        </Link>
+        
+        {/* 1. DASHBOARD -> ADMIN ONLY */}
+        {userRole === 'ADMIN' && (
+            <Link to="/dashboard" style={{ textDecoration: 'none' }} title="Dashboard">
+                <div className={isActive('/dashboard')}>
+                    <FaHome className="nav-icon" />
+                    {!collapsed && <span>Dashboard</span>}
+                </div>
+            </Link>
+        )}
 
-        {(role === 'Cashier' || role === 'Admin') && (
+        {/* 2. POS -> CASHIER ONLY (Hidden from Admin) */}
+        {userRole === 'CASHIER' && (
           <Link to="/pos" style={{ textDecoration: 'none' }} title="Point of Sale">
             <div className={isActive('/pos')}>
                 <FaCashRegister className="nav-icon" />
@@ -54,7 +67,8 @@ function Sidebar({ role, onLogout }) {
           </Link>
         )}
 
-        {(role === 'Photographer' || role === 'Admin') && (
+        {/* 3. SCHEDULE -> PHOTOGRAPHER ONLY (Hidden from Admin) */}
+        {userRole === 'PHOTOGRAPHER' && (
           <Link to="/schedule" style={{ textDecoration: 'none' }} title="Schedule">
             <div className={isActive('/schedule')}>
                 <FaCalendarAlt className="nav-icon" />
@@ -63,7 +77,8 @@ function Sidebar({ role, onLogout }) {
           </Link>
         )}
 
-        {(role === 'Editor' || role === 'Admin') && (
+        {/* 4. TASKS -> EDITOR ONLY */}
+        {userRole === 'EDITOR' && (
             <Link to="/tasks" style={{ textDecoration: 'none' }} title="Tasks">
                 <div className={isActive('/tasks')}>
                     <FaTasks className="nav-icon" />
@@ -72,7 +87,8 @@ function Sidebar({ role, onLogout }) {
             </Link>
         )}
 
-        {(role === 'Admin' || role === 'Cashier') && (
+        {/* 5. INVOICES -> ADMIN & CASHIER */}
+        {(userRole === 'ADMIN' || userRole === 'CASHIER') && (
             <Link to="/invoices" style={{ textDecoration: 'none' }} title="Invoices">
                 <div className={isActive('/invoices')}>
                     <FaFileInvoiceDollar className="nav-icon" />
@@ -81,7 +97,8 @@ function Sidebar({ role, onLogout }) {
             </Link>
         )}
 
-        {role === 'Admin' && (
+        {/* 6. STAFF -> ADMIN ONLY */}
+        {userRole === 'ADMIN' && (
             <Link to="/staff" style={{ textDecoration: 'none' }} title="Staff">
                 <div className={isActive('/staff')}>
                     <FaUserShield className="nav-icon" />
@@ -97,8 +114,8 @@ function Sidebar({ role, onLogout }) {
             <FaUserCircle size={24} className="profile-icon" style={{ marginRight: collapsed ? 0 : '10px', color: '#94a3b8' }} />
             {!collapsed && (
                 <div className="user-info">
-                    <span className="user-name">User</span>
-                    <span className="user-role">{role || 'Staff'}</span>
+                    <span className="user-name">{currentUser.name}</span>
+                    <span className="user-role">{displayRole}</span>
                 </div>
             )}
         </div>
